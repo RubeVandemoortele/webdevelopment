@@ -34,9 +34,7 @@ figcaption {
 }
 
 
-/* Smartphones (< 768px): geen media query nodig, de foto's staan onder elkaar */
 
-/* Tablets (>= 768px): 2 foto's naast elkaar */
 @media screen and (min-width: 768px) {
 	body {
 		background-color: #ccccff;
@@ -55,7 +53,7 @@ figcaption {
 	}
 }
 
-/* Desktops (>= 992px): 3 foto's naast elkaar */
+
 @media screen and (min-width: 992px) {
 	body {
 		background-color: #ccffcc;
