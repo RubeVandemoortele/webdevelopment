@@ -1,0 +1,20 @@
+body {
+    margin: 0;
+}
+
+/* bootstrap-grid.css zet dit niet zelf op de container */
+.container {
+    box-sizing: border-box;
+}
+
+.licht {
+    background-color: #dbdee6;
+}
+
+.donker {
+    background-color: #aab1b9;
+}
+
+.vak {
+    height: 80px;
+}
