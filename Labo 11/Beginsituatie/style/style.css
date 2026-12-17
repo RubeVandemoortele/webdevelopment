@@ -1,0 +1,68 @@
+/* items */
+div div {
+    color: white;
+    font-size: 20px;
+    padding: 20px;
+    text-align: center;
+    font-size: 3em;
+}
+
+/* specific item styles */
+
+.item-1 {
+    background: #b03532;
+}
+.item-2 {
+    background: #33a8a5;
+}
+.item-3 {
+    background: #30997a;
+}
+.item-4 {
+    background: #6a478f;
+}
+.item-5 {
+    background: #da6f2b;
+}
+.item-6 {
+    background: #3d8bb1;
+}
+.item-7 {
+    background: #e03f3f;
+}
+.item-8 {
+    background: #59a627;
+}
+.item-9 {
+    background: #4464a1;
+}
+
+/* ===== CSS Grid ===== */
+
+/* 3 x 3 matrix, middelste kolom dubbel zo breed als de eerste en de laatste */
+body > div {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 20px;
+}
+
+/* Kleiner dan 760px: 2 kolommen met het patroon 9 2 / 4 5 / 7 8 / 3 */
+@media (max-width: 759px) {
+    body > div {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "i9 i2"
+            "i4 i5"
+            "i7 i8"
+            "i3 i3";
+    }
+    .item-9 { grid-area: i9; }
+    .item-2 { grid-area: i2; }
+    .item-4 { grid-area: i4; }
+    .item-5 { grid-area: i5; }
+    .item-7 { grid-area: i7; }
+    .item-8 { grid-area: i8; }
+    .item-3 { grid-area: i3; }
+    /* blokken 1 en 6 komen niet voor in het gevraagde patroon */
+    .item-1, .item-6 { display: none; }
+}

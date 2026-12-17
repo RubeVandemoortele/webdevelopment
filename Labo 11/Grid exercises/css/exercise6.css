@@ -1,0 +1,51 @@
+/* Opdracht 6: responsive grid, mobile first (geen JavaScript) */
+
+main{
+    display: grid;
+    gap: 10px;
+    /* 1 kolom, kleiner dan 772px */
+    grid-template-columns: 1fr;
+}
+
+.block{
+    padding: 20px;
+    color: white;
+    font-size: 2em;
+    font-weight: bold;
+    text-align: center;
+}
+
+.block1{ background-color: #b6366a; }
+.block2{ background-color: #726ea6; }
+.block3{ background-color: #7d8dc2; }
+.block4{ background-color: #a1d2da; }
+
+/* Basis (320px en breder): volgorde 2, 1, 3, 4 */
+.block2{ order: 1; }
+.block1{ order: 2; }
+.block3{ order: 3; }
+.block4{ order: 4; }
+
+/* Breder dan 772px: volgorde 1, 3, 2, 4 */
+@media (min-width: 772px){
+    .block1{ order: 1; }
+    .block3{ order: 2; }
+    .block2{ order: 3; }
+    .block4{ order: 4; }
+}
+
+/* Breder dan 992px: 1 en 2 bovenaan over de volle breedte,
+   3 en 4 naast elkaar, blok 4 dubbel zo breed als blok 3 (1fr / 2fr) */
+@media (min-width: 992px){
+    main{
+        grid-template-columns: 1fr 2fr;
+        grid-template-areas:
+            "b1 b1"
+            "b2 b2"
+            "b3 b4";
+    }
+    .block1{ grid-area: b1; }
+    .block2{ grid-area: b2; }
+    .block3{ grid-area: b3; }
+    .block4{ grid-area: b4; }
+}
